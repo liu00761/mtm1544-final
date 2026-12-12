@@ -52,7 +52,7 @@ body {
     background-color: var(--background-color);
     height: 100%;
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     min-height: 100vh;
     gap: 0;
     min-width: 0;
