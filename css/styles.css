@@ -15,6 +15,7 @@
     --medium-margin: 2rem;
     --large-margin: 3rem;
     --linktext-color: #4c326e;
+    --mini-padding: 0.5rem;
 }
 
 /* @media (prefers-color-scheme: dark) {
@@ -69,6 +70,13 @@ p {
     max-width: 65ch;
 }
 
+label {
+    color: var(--primary-color);
+    font-family: DM Sans, system-ui, sans-serif;
+    line-height: 1.5;
+    max-width: 65ch;
+}
+
 h1 {
     color: var(--primary-color);
     font-family: DM Sans, system-ui, sans-serif;
@@ -83,6 +91,7 @@ h2 {
     font-size: 1.5rem;
     max-width: 65ch;
     text-decoration: none;
+    margin-top: var(--medium-margin);
 }
 
 .visually-hidden {
@@ -115,9 +124,7 @@ header {
 nav {
     display: flex;
     flex-direction: column;
-    -small-padding: 0.5rem;
-    padding: var(--small-padding);
-    /* variable override */
+    padding: var(--mini-padding);
     flex-wrap: wrap;
 }
 
@@ -128,6 +135,7 @@ a.logo {
     color: var(--background-color);
     text-align: center;
     margin-top: var(--small-padding);
+    margin-left: var(--mini-padding);
 }
 
 .navbar {
@@ -245,7 +253,7 @@ p a .paragraphlink {
 .carousel {
     display: flex;
     flex-direction: row;
-    gap: var(--small-padding-2);
+    gap: var(--small-padding);
     margin: 0rem, var(--small-padding-2), var(--small-padding-2);
     justify-content: center;
     flex-wrap: wrap;
@@ -259,7 +267,9 @@ div .card img {
 
 .card {
     justify-content: center;
-    min-width: 10rem;
+    border-radius: 12px;
+    padding: var(--mini-padding);
+    min-width: 12rem;
     max-width: 20vw;
     box-shadow: 0 2px 5px var(--secondary-color) (0, 0, 0, 0.10);
     transition: transform 200ms ease-out,
