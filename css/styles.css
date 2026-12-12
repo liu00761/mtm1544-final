@@ -109,17 +109,7 @@ h2 {
     z-index: 1;
 }
 
-/* :focus-visible {
-    color: var(--primary-color);
-    border-radius: 3px;
-} */
-
-/* this actually makes the buttons less visible, the default focus styles seem to work just fine/better, especially for the gold cta button on the hero image. The default style for it creates a white outline withe a black outline on the inside, which contrasts well with the purple background and the gold button at the same time. Changing it makes the whole focus look become one colour, which makes the outline less visible.  */
-
-/* button:focus-visible, .cta:focus-visible {
-    outline: 3px;       
-} */
-
+/* header */
 header {
     background-color: var(--primary-color);
 }
@@ -142,6 +132,7 @@ a.logo {
     text-wrap: balance;
 }
 
+/* navigation bar */
 .navbar {
     display: flex;
     flex-direction: row;
@@ -178,10 +169,12 @@ a.logo {
         color: var(--primary-color);
     }
 
+/* body text */
 .aside {
     padding-top: var(--small-padding);
 }
 
+/* hero */
 .hero {
     margin-left: 0;
     position: relative;
@@ -231,6 +224,7 @@ a.logo {
     width: 100%;
 }
 
+/* links */
 a.link {
     color: var(--linktext-color);
     text-decoration: underline;
@@ -247,10 +241,7 @@ p a .paragraphlink {
     text-decoration: underline;
 }
 
-/* .productype {
-    margin-left: var(--large-margin);
-} */
-
+/* sections of card */
 .featured,
 .horoscope {
     padding-top: var(--small-padding);
@@ -265,6 +256,7 @@ p a .paragraphlink {
     flex-wrap: wrap;
 }
 
+/* cards */
 div .card img {
     border-radius: 12px;
     justify-content: center;
@@ -292,6 +284,7 @@ div .card img {
     line-height: 0.5rem;
 }
 
+/* footer */
 footer {
     background-color: var(--primary-color);
     margin-bottom: 0;
@@ -315,6 +308,7 @@ footer p {
         width: 100%;
     }
 
+    /* media queries */
 @media (min-width: 767px) {
     nav {
         flex-direction: row;
@@ -362,6 +356,7 @@ footer p {
     }
 }
 
+/* form */
 form {
     display: flex;
     flex-direction: column;
@@ -372,6 +367,7 @@ form {
     margin: var(--small-padding);
 }
 
+/* reduced motion */
 /* important to have and one of the only good uses of !important because it has to override everything of someone has reduced motion settings.*/
 @media (prefers-reduced-motion: reduce) {
 /* has been tested to work both on and off */
@@ -385,6 +381,7 @@ form {
     }
 }
 
+/* FAQ */
 details {
     margin-bottom: var(--small-padding);
     border: 1px solid var(--secondary-color);
@@ -398,6 +395,7 @@ summary {
     max-width: 65ch;
 }
 
+/* iframe */
 .video {
     position: relative;
     overflow: hidden;
