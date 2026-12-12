@@ -2,6 +2,10 @@
     box-sizing: border-box;
 }
 
+* {
+  outline: 1px solid red !important;
+}
+
 :root {
     --primary-color: #1e2a44;
     --light-color: #f6f3ea;
@@ -39,6 +43,10 @@
  skip link is hidden until tabbed to
  nothing breaks when zoomed in 200%*/
 
+ html {
+    max-width: 100%;
+ }
+
 body {
     margin: 0;
     background-color: var(--background-color);
@@ -47,6 +55,8 @@ body {
     grid-template-columns: 1fr;
     min-height: 100vh;
     gap: 0;
+    min-width: 0;
+    width: 100%;
 }
 
 main {
@@ -125,7 +135,6 @@ nav {
     display: flex;
     flex-direction: column;
     padding: var(--mini-padding);
-    flex-wrap: wrap;
 }
 
 a.logo {
@@ -136,6 +145,8 @@ a.logo {
     text-align: center;
     margin-top: var(--small-padding);
     margin-left: var(--mini-padding);
+    margin-bottom: var(--mini-padding);
+    text-wrap: balance;
 }
 
 .navbar {
@@ -145,6 +156,9 @@ a.logo {
     list-style: none;
     align-items: center;
     gap: var(--small-padding);
+    flex-wrap: wrap;
+    padding: var(--mini-padding);
+    margin: 0;
 }
 
 .navbar li a {
@@ -178,7 +192,7 @@ a.logo {
 .hero {
     margin-left: 0;
     position: relative;
-    width: 100vw;
+    width: 100%;
 }
 
 .herotext {
@@ -186,11 +200,10 @@ a.logo {
     z-index: 1;
     bottom: var(--medium-margin);
     left: var(--medium-margin);
-    width: 100vw;
+    max-width: 100%;
     margin: 0;
     padding-top: var(--small-padding-2);
     padding-bottom: var(--small-padding-2);
-
     h2 {
         color: var(--light-color)
     }
@@ -218,11 +231,11 @@ a.logo {
 
 .heroimage {
     margin: 0;
-    width: 100vw;
+    width: 100%;
 }
 
 .heroimage img {
-    max-width: 100%;
+    width: 100%;
 }
 
 a.link {
@@ -288,29 +301,71 @@ div .card img {
 
 footer {
     background-color: var(--primary-color);
+    margin-bottom: 0;
+    padding: var(--mini-padding);
 }
 
-footer {
-    .footerlogo {
+.footertext {
+    max-width: 100%;
+    margin-left: var(--medium-margin);
+}
+
+.footerlogo {
         font-family: Aboreto;
         color: var(--light-color);
         font-size: 1.3rem;
-        margin-left: var(--medium-margin);
-    }
-
-    p {
-        color: var(--light-color);
-        margin-left: var(--medium-margin);
-    }
-
-    margin-bottom: 0;
-    padding: 0.8rem;
+        width: 100%;
 }
+
+footer p {
+        color: var(--light-color);
+        width: 100%;
+    }
 
 @media (min-width: 767px) {
     nav {
         flex-direction: row;
+        flex-wrap: wrap;
         justify-content: space-between;
+    }
+    .navbar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        margin: 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .navbar {
+        gap: var(--mini-padding);
+        font-size: var(--mini-padding);
+        flex-wrap: wrap;
+    }
+    a.logo {
+        font-size: var(--small-padding-2);
+        margin-left: 0;
+    }
+    main {
+        margin-left: var(--small-padding);
+        margin-right: var(--small-padding);
+    }
+    .herotext {
+        left: var(--small-padding);
+        bottom: var(--small-padding);
+        width: calc(100% - 2rem);
+        padding: 0;
+    }
+    .herotext h2 {
+        font-size: var(--line-height);
+    }
+    .herotext p {
+        font-size: var(--small-padding);
+    }
+    .card {
+        flex: 1 1 100%;
+        max-width: 100%;
     }
 }
 
